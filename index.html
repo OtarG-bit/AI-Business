@@ -50,13 +50,36 @@ footer{text-align:center;color:#64748b;padding:35px}
 </main>
 <footer>© 2026 BusinessPilot AI</footer>
 <script>
-function askAI(){
-const q=document.getElementById('question').value.trim();
-if(!q){alert('Please enter your business idea');return;}
-document.getElementById('result').textContent=
-'Your request: '+q+
-'\n\nBusinessPilot AI interface is working. Connect your OpenAI API key to activate intelligent business analysis.';
+function askAI(){async function askAI() {
+  const q = document.getElementById('question').value.trim();
+  const result = document.getElementById('result');
+
+  if (!q) {
+    alert('Please enter your business idea');
+    return;
+  }
+
+  result.textContent = 'AI is analyzing your business idea...';
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: q })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || 'AI request failed');
+    }
+
+    result.textContent = data.reply;
+  } catch (error) {
+    result.textContent = 'Error: ' + error.message;
+  }
 }
+
 </script>
 </body>
 </html>
