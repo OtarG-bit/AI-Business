@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusinessPilot AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#f1f5f9;font-family:Arial,sans-serif}
+header{padding:24px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #263047}
+.logo{font-size:25px;font-weight:bold;color:#60a5fa}
+.hero{text-align:center;padding:65px 20px 35px}
+.hero h1{font-size:42px;margin-bottom:12px}
+.hero p{color:#94a3b8;font-size:17px}
+.container{max-width:1050px;margin:25px auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#151e33;border:1px solid #293650;padding:25px;border-radius:15px}
+.card h3{color:#60a5fa}
+.card p{color:#aab6ca;line-height:1.5}
+button{background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-size:15px}
+button:hover{background:#1d4ed8}
+input,textarea{width:100%;padding:14px;margin:10px 0;background:#0b1020;color:white;border:1px solid #394762;border-radius:8px}
+#result{white-space:pre-wrap;line-height:1.6;color:#cbd5e1;margin-top:20px}
+footer{text-align:center;color:#64748b;padding:35px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🚀 BusinessPilot AI</div>
+<div>AI Business Assistant</div>
+</header>
+<section class="hero">
+<h1>Build Your Business with AI</h1>
+<p>Your intelligent partner for business ideas, planning and growth.</p>
+</section>
+<main class="container">
+<div class="grid">
+<div class="card"><h3>💡 Business Ideas</h3><p>Discover new business opportunities.</p></div>
+<div class="card"><h3>📊 Business Plan</h3><p>Create a structured business plan.</p></div>
+<div class="card"><h3>🌍 Market Analysis</h3><p>Explore markets and competitors.</p></div>
+<div class="card"><h3>💰 Financial Planning</h3><p>Calculate costs, revenue and profit.</p></div>
+</div>
+<div class="card" style="margin-top:25px">
+<h2>AI Business Assistant</h2>
+<p>Describe your business idea or question:</p>
+<textarea id="question" rows="4" placeholder="Example: I want to open a hotel in Georgia..."></textarea>
+<button onclick="askAI()">Generate Business Analysis</button>
+<div id="result"></div>
+</div>
+</main>
+<footer>© 2026 BusinessPilot AI</footer>
+<script>
+function askAI(){
+const q=document.getElementById('question').value.trim();
+if(!q){alert('Please enter your business idea');return;}
+document.getElementById('result').textContent=
+'Your request: '+q+
+'\n\nBusinessPilot AI interface is working. Connect your OpenAI API key to activate intelligent business analysis.';
+}
+</script>
+</body>
+</html>
