@@ -3,83 +3,76 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BusinessPilot AI</title>
+<meta name="theme-color" content="#090e19">
+<title>BusinessPilot AI — Business Intelligence Workspace</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#f1f5f9;font-family:Arial,sans-serif}
-header{padding:24px 7%;display:flex;justify-content:space-between;border-bottom:1px solid #263047}
-.logo{font-size:25px;font-weight:bold;color:#60a5fa}
-.hero{text-align:center;padding:65px 20px 35px}
-.hero h1{font-size:42px;margin-bottom:12px}
-.hero p{color:#94a3b8;font-size:17px}
-.container{max-width:1050px;margin:25px auto;padding:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{background:#151e33;border:1px solid #293650;padding:25px;border-radius:15px}
-.card h3{color:#60a5fa}
-.card p{color:#aab6ca;line-height:1.5}
-button{background:#2563eb;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer;font-size:15px}
-button:hover{background:#1d4ed8}
-input,textarea{width:100%;padding:14px;margin:10px 0;background:#0b1020;color:white;border:1px solid #394762;border-radius:8px}
-#result{white-space:pre-wrap;line-height:1.6;color:#cbd5e1;margin-top:20px}
-footer{text-align:center;color:#64748b;padding:35px}
+:root{--bg:#090e19;--panel:#101827;--panel2:#131f31;--line:#26354a;--text:#edf4ff;--muted:#8fa1b9;--cyan:#57e0d0;--blue:#6c9cff;--purple:#a78bfa;--shadow:0 24px 70px rgba(0,0,0,.28)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -15%,rgba(52,105,173,.19),transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}button,textarea{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;padding:27px 17px;background:rgba(10,16,28,.92);border-right:1px solid var(--line);display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 30px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),#4e8cff);display:grid;place-items:center;color:#07121c;font-weight:900;font-size:19px;box-shadow:0 8px 24px rgba(87,224,208,.2)}.brand-name{font-size:16px;font-weight:750;letter-spacing:-.4px}.brand-name span{color:var(--cyan)}.workspace-label{padding:0 11px 10px;color:#60738e;font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:1px solid transparent;background:transparent;color:#9aabc1;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px;transition:.18s}.nav button:hover{background:#152237;color:var(--text)}.nav button.active{background:linear-gradient(90deg,rgba(87,224,208,.14),rgba(108,156,255,.08));border-color:rgba(87,224,208,.18);color:#eafffc}.nav-icon{width:20px;text-align:center;font-size:16px}.sidebar-bottom{margin-top:auto}.plan-card{padding:15px;border:1px solid #2a3c53;border-radius:13px;background:linear-gradient(145deg,#14253a,#101827)}.plan-card strong{display:block;font-size:12px;margin-bottom:5px}.plan-card p{margin:0;color:var(--muted);font-size:11px}.user-row{display:flex;align-items:center;gap:10px;padding:19px 7px 0;color:#c5d2e3;font-size:12px}.avatar{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#243a55;color:var(--cyan);font-weight:800}
+.main{min-width:0;padding:0 38px 50px}.topbar{height:78px;border-bottom:1px solid rgba(38,53,74,.7);display:flex;align-items:center;justify-content:space-between;gap:18px}.crumb{color:var(--muted);font-size:12px}.crumb b{color:#e7f1ff;font-weight:650}.top-actions{display:flex;align-items:center;gap:10px}.status{font-size:11px;color:#9cb0c7;border:1px solid var(--line);padding:7px 10px;border-radius:30px}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#57e0a1;margin-right:7px}.help-btn{border:1px solid var(--line);background:#111c2b;color:#d7e5f6;border-radius:9px;padding:8px 12px;font-size:12px}.content{max-width:1200px;margin:0 auto}.welcome{padding:38px 0 26px;display:flex;justify-content:space-between;align-items:flex-end;gap:25px}.eyebrow{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}.welcome h1{font-size:clamp(27px,3vw,38px);letter-spacing:-1.3px;line-height:1.15;margin:10px 0 9px}.welcome p{margin:0;color:var(--muted);font-size:14px}.date-chip{white-space:nowrap;color:#a8b9ce;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:11px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:27px 0 13px}.section-heading h2{font-size:14px;margin:0;font-weight:700;letter-spacing:.1px}.section-heading span{font-size:11px;color:#7589a3}.feature-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.feature{position:relative;overflow:hidden;min-height:150px;padding:19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,rgba(20,33,52,.96),rgba(14,23,37,.96));text-align:left;color:var(--text);transition:.2s}.feature:after{content:"";position:absolute;width:110px;height:110px;border-radius:50%;right:-45px;top:-55px;background:var(--glow,rgba(87,224,208,.1));filter:blur(2px)}.feature:hover{transform:translateY(-3px);border-color:#45617f;box-shadow:var(--shadow)}.feature .f-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--iconbg);font-size:16px;margin-bottom:17px}.feature strong{display:block;font-size:13px;margin-bottom:5px}.feature small{display:block;color:var(--muted);font-size:11px;line-height:1.45}.feature .arrow{position:absolute;right:17px;bottom:16px;color:#8296af;font-size:16px}
+.workspace{margin-top:24px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:14px;align-items:stretch}.assistant,.insight-panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,rgba(18,29,46,.98),rgba(13,22,36,.98));box-shadow:var(--shadow)}.assistant{padding:22px}.panel-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}.panel-title{display:flex;align-items:center;gap:10px}.ai-orb{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,rgba(87,224,208,.22),rgba(108,156,255,.2));border:1px solid rgba(87,224,208,.24);display:grid;place-items:center;color:var(--cyan)}.panel-title h2{font-size:14px;margin:0}.panel-title p{font-size:10px;color:var(--muted);margin:2px 0 0}.model-tag{font-size:10px;color:#a8bdd4;border:1px solid var(--line);border-radius:20px;padding:5px 9px}.assistant-intro{font-size:12px;color:#aebdd0;margin:0 0 13px}.prompt-box{border:1px solid #31445d;border-radius:12px;background:#0b1422;padding:13px;transition:.2s}.prompt-box:focus-within{border-color:rgba(87,224,208,.7);box-shadow:0 0 0 3px rgba(87,224,208,.07)}textarea{width:100%;resize:vertical;min-height:94px;max-height:250px;background:transparent;border:0;outline:0;color:var(--text);font-size:13px;line-height:1.6}.prompt-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}.hint{font-size:10px;color:#70849e}.primary{border:0;border-radius:9px;background:linear-gradient(110deg,#4bd7c8,#6696ff);color:#07131d;font-size:12px;font-weight:800;padding:10px 15px;box-shadow:0 7px 20px rgba(87,224,208,.12)}.primary:hover{filter:brightness(1.08)}.primary:disabled{opacity:.55;cursor:wait}.suggestions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.suggestions button{border:1px solid #2b3c53;background:#121f31;color:#9eb0c6;border-radius:30px;padding:6px 9px;font-size:10px}.suggestions button:hover{color:var(--cyan);border-color:#476b78}.result{display:none;margin-top:17px;border-top:1px solid var(--line);padding-top:15px}.result.show{display:block}.result-label{font-size:10px;text-transform:uppercase;letter-spacing:1.3px;color:var(--cyan);font-weight:800;margin-bottom:8px}.result-text{white-space:pre-wrap;color:#d6e2f0;font-size:12px;line-height:1.75;overflow-wrap:anywhere}.error-text{color:#ffb4ad}.insight-panel{padding:21px}.insight-panel h3{font-size:13px;margin:0 0 5px}.insight-panel>p{font-size:11px;color:var(--muted);margin:0 0 19px}.workflow{display:grid;gap:15px}.workflow-item{display:grid;grid-template-columns:27px 1fr;gap:10px;align-items:start}.step{width:25px;height:25px;border-radius:8px;background:#1b3044;color:var(--cyan);display:grid;place-items:center;font-size:10px;font-weight:800}.workflow-item strong{display:block;font-size:11px;margin:1px 0 3px}.workflow-item small{display:block;color:#8396ad;font-size:10px;line-height:1.5}.note{margin-top:19px;border:1px solid rgba(87,224,208,.17);background:rgba(87,224,208,.05);border-radius:10px;padding:11px;color:#9cb6c5;font-size:10px;line-height:1.55}.footer{padding-top:30px;color:#647892;font-size:10px;display:flex;justify-content:space-between;gap:15px}
+@media(max-width:1050px){.feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace{grid-template-columns:1fr}.insight-panel{display:none}.main{padding:0 25px 40px}}@media(max-width:700px){.app{grid-template-columns:1fr}.sidebar{position:relative;height:auto;padding:14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 13px}.workspace-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.nav-icon{display:none}.main{padding:0 16px 30px}.topbar{height:58px}.welcome{padding:27px 0 18px;display:block}.date-chip{display:inline-block;margin-top:14px}.feature-grid{gap:9px}.feature{min-height:135px;padding:14px}.assistant{padding:16px}.prompt-bottom{align-items:flex-end}.footer{display:block}.footer span{display:block;margin-top:5px}}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">🚀 BusinessPilot AI</div>
-<div>AI Business Assistant</div>
-</header>
-<section class="hero">
-<h1>Build Your Business with AI</h1>
-<p>Your intelligent partner for business ideas, planning and growth.</p>
-</section>
-<main class="container">
-<div class="grid">
-<div class="card"><h3>💡 Business Ideas</h3><p>Discover new business opportunities.</p></div>
-<div class="card"><h3>📊 Business Plan</h3><p>Create a structured business plan.</p></div>
-<div class="card"><h3>🌍 Market Analysis</h3><p>Explore markets and competitors.</p></div>
-<div class="card"><h3>💰 Financial Planning</h3><p>Calculate costs, revenue and profit.</p></div>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">B</div><div class="brand-name">BusinessPilot <span>AI</span></div></div>
+    <div class="workspace-label">Workspace</div>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-mode="overview"><span class="nav-icon">⌂</span>Overview</button>
+      <button data-mode="ideas"><span class="nav-icon">✦</span>Business ideas</button>
+      <button data-mode="plan"><span class="nav-icon">▤</span>Business plan</button>
+      <button data-mode="market"><span class="nav-icon">◎</span>Market analysis</button>
+      <button data-mode="finance"><span class="nav-icon">◈</span>Financial planning</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="plan-card"><strong>Your business command center</strong><p>Research, plan and make your next move with AI support.</p></div>
+      <div class="user-row"><div class="avatar">BP</div><div>Business workspace<br><span style="color:#71859e;font-size:10px">Personal edition</span></div></div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar"><div class="crumb">Workspace&nbsp; / &nbsp;<b id="crumb">Overview</b></div><div class="top-actions"><div class="status"><i></i>AI workspace</div><button class="help-btn" id="focusBtn">New analysis&nbsp; +</button></div></div>
+    <div class="content">
+      <section class="welcome"><div><div class="eyebrow">Think clearly. Build boldly.</div><h1>Your next business move<br>starts here.</h1><p>One intelligent workspace to explore opportunities, validate ideas and plan growth.</p></div><div class="date-chip">BUSINESS INTELLIGENCE&nbsp; · &nbsp;AI POWERED</div></section>
+      <div class="section-heading"><h2>Explore your workspace</h2><span>Choose a starting point</span></div>
+      <section class="feature-grid">
+        <button class="feature" data-mode="ideas" style="--iconbg:rgba(87,224,208,.12);--glow:rgba(87,224,208,.13)"><span class="f-icon">✦</span><strong>Business ideas</strong><small>Discover opportunities matched to a market and budget.</small><span class="arrow">↗</span></button>
+        <button class="feature" data-mode="plan" style="--iconbg:rgba(108,156,255,.13);--glow:rgba(108,156,255,.13)"><span class="f-icon">▤</span><strong>Business plan</strong><small>Turn an idea into a structured execution plan.</small><span class="arrow">↗</span></button>
+        <button class="feature" data-mode="market" style="--iconbg:rgba(167,139,250,.13);--glow:rgba(167,139,250,.13)"><span class="f-icon">◎</span><strong>Market analysis</strong><small>Understand customers, competitors and positioning.</small><span class="arrow">↗</span></button>
+        <button class="feature" data-mode="finance" style="--iconbg:rgba(255,190,105,.12);--glow:rgba(255,190,105,.12)"><span class="f-icon">◈</span><strong>Financial planning</strong><small>Estimate startup costs, revenue and profitability.</small><span class="arrow">↗</span></button>
+      </section>
+      <div class="section-heading"><h2>AI business assistant</h2><span>Describe the decision you are working on</span></div>
+      <section class="workspace">
+        <div class="assistant" id="assistant">
+          <div class="panel-top"><div class="panel-title"><div class="ai-orb">✧</div><div><h2 id="assistantTitle">BusinessPilot AI</h2><p id="assistantSub">Your strategic thinking partner</p></div></div><span class="model-tag">AI ASSISTANT</span></div>
+          <p class="assistant-intro" id="assistantIntro">What would you like to build, understand or improve today?</p>
+          <div class="prompt-box"><textarea id="question" rows="4" placeholder="Tell us about your business idea, target market, location or budget..."></textarea><div class="prompt-bottom"><span class="hint">Be specific for a more useful analysis.</span><button class="primary" id="generateBtn">Generate analysis&nbsp; ↗</button></div></div>
+          <div class="suggestions"><button data-prompt="Suggest 5 realistic business opportunities in Georgia for an entrepreneur. Include target customers, startup budget and key risks.">Explore business ideas</button><button data-prompt="Create a practical business plan for this idea. Include value proposition, customers, operations, marketing, milestones and risks.">Build a business plan</button><button data-prompt="Analyze the market for this business. Cover demand, customer segments, competitors, pricing and differentiation.">Analyze a market</button><button data-prompt="Build a financial model with startup costs, monthly expenses, revenue assumptions, break-even point and risks. Use USD.">Estimate finances</button></div>
+          <div class="result" id="result" aria-live="polite"><div class="result-label" id="resultLabel">Analysis</div><div class="result-text" id="resultText"></div></div>
+        </div>
+        <aside class="insight-panel"><h3>A clearer path from idea to action</h3><p>Use the assistant to structure your thinking and test assumptions.</p><div class="workflow"><div class="workflow-item"><div class="step">01</div><div><strong>Define the opportunity</strong><small>Describe the customer, problem, location and ambition.</small></div></div><div class="workflow-item"><div class="step">02</div><div><strong>Test the assumptions</strong><small>Explore demand, competition, pricing and operating risks.</small></div></div><div class="workflow-item"><div class="step">03</div><div><strong>Plan the numbers</strong><small>Estimate investment, costs, revenue and break-even.</small></div></div><div class="workflow-item"><div class="step">04</div><div><strong>Choose the next move</strong><small>Turn the analysis into practical priorities and milestones.</small></div></div></div><div class="note">AI-generated analysis is a starting point. Validate market data, costs and legal requirements before investing.</div></aside>
+      </section>
+      <footer class="footer"><span>© 2026 BusinessPilot AI</span><span>Built for better business decisions</span></footer>
+    </div>
+  </main>
 </div>
-<div class="card" style="margin-top:25px">
-<h2>AI Business Assistant</h2>
-<p>Describe your business idea or question:</p>
-<textarea id="question" rows="4" placeholder="Example: I want to open a hotel in Georgia..."></textarea>
-<button onclick="askAI()">Generate Business Analysis</button>
-<div id="result"></div>
-</div>
-</main>
-<footer>© 2026 BusinessPilot AI</footer>
 <script>
-async function askAI() {
-  const q = document.getElementById('question').value.trim();
-  const result = document.getElementById('result');
-
-  if (!q) {
-    alert('Please enter your business idea');
-    return;
-  }
-
-  result.textContent = 'AI is analyzing your business idea...';
-
-  try {
-    const response = await fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ message: q })
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || 'AI request failed');
-    }
-
-    result.textContent = data.reply;
-  } catch (error) {
-    result.textContent = 'Error: ' + error.message;
-  }
-}
-
+const modes={
+ overview:{title:'BusinessPilot AI',sub:'Your strategic thinking partner',intro:'What would you like to build, understand or improve today?',placeholder:'Tell us about your business idea, target market, location or budget...',prompt:''},
+ ideas:{title:'Business opportunity finder',sub:'Explore and compare ideas',intro:'Tell us your location, skills, interests and approximate budget.',placeholder:'Example: I have $30,000 and want to start a business in Tbilisi...',prompt:'Suggest 5 realistic business opportunities for me. For each, include target customers, startup budget, revenue model, competition and key risks. Ask for missing details if needed.'},
+ plan:{title:'Business plan studio',sub:'From concept to execution',intro:'Describe the business you want to launch or grow.',placeholder:'Describe your product or service, customers, location and goals...',prompt:'Create a structured, practical business plan for this idea. Include executive summary, value proposition, target customers, revenue model, operations, marketing, startup costs, milestones and risks. Use USD for financial estimates.'},
+ market:{title:'Market intelligence',sub:'Customers, competitors and positioning',intro:'Name the market, location and customer group you want to understand.',placeholder:'Example: Market for boutique hotels in Tbilisi...',prompt:'Prepare a market analysis for this business and location. Cover customer segments, demand drivers, competitor types, pricing, positioning, barriers to entry and ways to validate assumptions. Clearly label estimates.'},
+ finance:{title:'Financial planning studio',sub:'Understand the numbers before you commit',intro:'Share your budget, business model and location.',placeholder:'Example: $100,000 budget for a 12-room hotel in Georgia...',prompt:'Build a practical financial outline for this business. Estimate one-time startup costs, monthly operating expenses, pricing, revenue scenarios, gross margin, break-even point, working capital and key sensitivities. Use USD and state assumptions clearly.'}
+};
+const question=document.getElementById('question'),result=document.getElementById('result'),resultText=document.getElementById('resultText'),generateBtn=document.getElementById('generateBtn');let currentMode='overview';
+function setMode(mode){const m=modes[mode]||modes.overview;currentMode=mode;document.getElementById('crumb').textContent=mode==='overview'?'Overview':m.title;document.getElementById('assistantTitle').textContent=m.title;document.getElementById('assistantSub').textContent=m.sub;document.getElementById('assistantIntro').textContent=m.intro;question.placeholder=m.placeholder;document.querySelectorAll('[data-mode]').forEach(el=>el.classList.toggle('active',el.dataset.mode===mode));if(m.prompt)question.value=m.prompt;document.getElementById('assistant').scrollIntoView({behavior:'smooth',block:'center'});question.focus();}
+document.querySelectorAll('[data-mode]').forEach(el=>el.addEventListener('click',()=>setMode(el.dataset.mode)));
+document.querySelectorAll('[data-prompt]').forEach(el=>el.addEventListener('click',()=>{question.value=el.dataset.prompt;question.focus()}));
+document.getElementById('focusBtn').addEventListener('click',()=>{setMode('overview');question.value='';question.focus()});
+async function askAI(){const q=question.value.trim();if(!q){question.focus();return}result.classList.add('show');resultText.classList.remove('error-text');resultText.textContent='Preparing your analysis…';document.getElementById('resultLabel').textContent='BusinessPilot analysis';generateBtn.disabled=true;generateBtn.textContent='Analyzing…';try{const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:q})});let data={};try{data=await response.json()}catch(e){throw new Error('The server returned an unreadable response. Please try again.')}if(!response.ok)throw new Error(data.error||`Request failed (${response.status})`);resultText.textContent=data.reply||'The AI returned an empty response. Please try again.';}catch(error){resultText.classList.add('error-text');resultText.textContent='Unable to complete the analysis: '+error.message;}finally{generateBtn.disabled=false;generateBtn.textContent='Generate analysis ↗'}}
+generateBtn.addEventListener('click',askAI);question.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter')askAI()});
 </script>
 </body>
 </html>
